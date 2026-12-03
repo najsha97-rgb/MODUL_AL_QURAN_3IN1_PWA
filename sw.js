@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alquran-3in1-pwa-v23';
+const CACHE_NAME = 'alquran-3in1-pwa-v24';
 const AUDIO_CACHE = 'alquran-3in1-audio-v2';
 
 const APP_SHELL = [
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './js/data-tuhfah.js',
   './js/data-maqam.js',
   './js/app.js',
+  './icons/logo-mushaf.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './assets/ilustrasi-1-makharij.png',
