@@ -1,0 +1,13 @@
+{
+  "name": "Akademi Al-Qur’an 3-dalam-1: Tajwid, Tuḥfatul-Aṭfāl & 7 Maqam",
+  "short_name": "Tajwid & 7 Maqam",
+  "description": "Modul Bersepadu Pra-Musyafahah: Ilmu Tajwid Asas & Lanjutan, Matan & Infografik Tuḥfatul-Aṭfāl (61 Bait), serta Studio Revisi 7 Maqam Tilawah al-Qur’an.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c1914",
+  "theme_color": "#11362a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

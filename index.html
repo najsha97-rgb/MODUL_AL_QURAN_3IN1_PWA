@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akademi Al-Qur’an 3-dalam-1 • Tajwid Pra-Musyafahah, Matan Tuḥfatul-Aṭfāl &amp; Studio 7 Maqam</title>
+  <meta name="theme-color" content="#11362a" />
+  <meta name="description"
+    content="PWA Bersepadu Al-Qur'an 3-dalam-1: Modul Tajwid Asas & Lanjutan Pra-Musyafahah, Matan & Infografik Tuḥfatul-Aṭfāl (61 Bait Bertasykil), serta Studio Revisi 7 Maqam Tilawah." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- STICKY TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="Logo Akademi Al-Qur’an 3-dalam-1" />
+      <div>
+        <div class="brand-title">Akademi Al-Qur’an 3-dalam-1 <span class="brand-ar">تَجْوِيدٌ وَتُحْفَةٌ
+            وَمَقَامَاتٌ</span></div>
+        <div class="brand-sub">Tajwid Pra-Musyafahah • Matan Tuḥfatul-Aṭfāl (61 Bait) • Studio 7 Maqam Tilawah</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="btnSlide" class="btn" onclick="toggleSlideMode()">Paparan: SENARAI</button>
+      <button type="button" id="btnTasykil" class="btn hidden" onclick="toggleTasykil()">Tasykil: HIDUP</button>
+      <button type="button" id="btnLoop" class="btn active hidden" onclick="toggleLoop()">🔁 Ulang Trek: HIDUP</button>
+      <button type="button" class="btn" onclick="changeScale(-0.1)" title="Kecilkan tulisan & kotak huruf">A-</button>
+      <span id="scaleBadge" class="scale-badge">Saiz: 100%</span>
+      <button type="button" class="btn" onclick="changeScale(0.1)" title="Besarkan tulisan & kotak huruf">A+</button>
+      <button type="button" class="btn" onclick="toggleTheme()">🌓 Tema</button>
+      <button type="button" class="btn" onclick="window.print()">🖨️ Cetak</button>
+    </div>
+  </header>
+
+  <!-- 3-PILLAR MASTER SWITCHER -->
+  <nav class="pillar-bar" aria-label="Pilih Modul Utama">
+    <button type="button" class="pillar-btn active" data-pillar="tajwid" onclick="switchPillar('tajwid')">
+      📗 <span>1. Tajwid Pra-Musyafahah</span> <span class="pillar-pill-tag">6 Tab</span>
+    </button>
+    <button type="button" class="pillar-btn" data-pillar="tuhfah" onclick="switchPillar('tuhfah')">
+      📜 <span>2. Matan Tuḥfatul-Aṭfāl</span> <span class="pillar-pill-tag">61 Bait</span>
+    </button>
+    <button type="button" class="pillar-btn" data-pillar="maqam" onclick="switchPillar('maqam')">
+      🎙️ <span>3. Studio 7 Maqam Tilawah</span> <span class="pillar-pill-tag">7 MP3 + Kuron</span>
+    </button>
+  </nav>
+
+  <!-- UNIFIED ARABIC TTS VOICE STRIP (PILLAR 1 & 2) -->
+  <div id="voiceStrip" class="voice-strip">
+    <span>🎙️ <strong>Audio Rujukan Awal (Imlā’ī ar-SA — Wajib Musyafahah Guru):</strong></span>
+    <span id="arVoiceSlot">Memuatkan suara Arab...</span>
+    <button type="button" class="speak-btn slow" onclick="stopSpeech()">⏹ Henti Audio</button>
+    <span id="speechLiveStatus" style="font-weight:700;color:var(--primary);"></span>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- PILLAR 1: MODUL TAJWID PRA-MUSYAFAHAH (6 SUB-TABS)                  -->
+  <!-- =================================================================== -->
+  <div id="pillar-tajwid">
+    <nav id="nav-tajwid" class="nav-tabs" aria-label="Sub-tab Tajwid">
+      <button type="button" class="tab-btn active" data-tab="asas" onclick="switchTajwidTab('asas')">📗 Modul 1: Tajwid
+        Asas (6 Tajuk)</button>
+      <button type="button" class="tab-btn" data-tab="lanjutan" onclick="switchTajwidTab('lanjutan')">📘 Modul 2: Tajwid
+        Lanjutan (5 Tajuk)</button>
+      <button type="button" class="tab-btn" data-tab="infografik" onclick="switchTajwidTab('infografik')">🖼️ Infografik
+        &amp; Audio Interaktif</button>
+      <button type="button" class="tab-btn" data-tab="huruf" onclick="switchTajwidTab('huruf')">🔤 29 Huruf &amp; Ujian
+        Makhraj</button>
+      <button type="button" class="tab-btn" data-tab="kuiz" onclick="switchTajwidTab('kuiz')">📝 Kuiz Semakan (10
+        Soalan)</button>
+      <button type="button" class="tab-btn" data-tab="qul" onclick="switchTajwidTab('qul')">📖 al-Fātiḥah &amp; Tiga Qul
+        (al-Ḥuṣarī)</button>
+    </nav>
+
+    <main class="container">
+      <section class="hero">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h1 style="margin:0 0 6px;font-size:calc(1.32rem * var(--ms-scale));color:var(--primary);">Rujukan Khas
+              Pra-Musyafahah Bersama Guru (Talaqqi F2F)</h1>
+            <p class="ms-text" style="margin:0;color:var(--muted);">
+              Gunakan <strong>A+ / A-</strong> untuk saiz tulisan, dan beralih terus ke <strong>Pillar 2 (Matan
+                Tuḥfatul-Aṭfāl)</strong> atau <strong>Pillar 3 (Studio 7 Maqam)</strong> di bar atas. Semua contoh hukum
+              bertanda <strong>Musyafahah</strong> wajib disahkan secara bersemuka bersama guru.
+            </p>
+          </div>
+          <button type="button" class="speak-btn" onclick="switchPillar('tuhfah')">📜 Lihat Matan Tuḥfatul-Aṭfāl
+            →</button>
+        </div>
+      </section>
+
+      <!-- SUB-TAB: ASAS -->
+      <section id="sec-asas">
+        <div class="toolbar">
+          <input type="search" id="searchAsas"
+            placeholder="Cari topik Modul Asas (cth: Makhraj, Qalqalah, Izhar, Idgham, Iqlab, Ikhfa, Mim Mati)..."
+            oninput="renderLessons('asas')" />
+          <span id="countAsas" style="font-size:0.86rem;font-weight:700;color:var(--muted);"></span>
+        </div>
+        <div id="listAsas"></div>
+      </section>
+
+      <!-- SUB-TAB: LANJUTAN -->
+      <section id="sec-lanjutan" class="hidden">
+        <div class="toolbar">
+          <input type="search" id="searchLanjutan"
+            placeholder="Cari topik Modul Lanjutan (cth: Mad Lazim, Tafkhim Ra', Imalah, Isymam, Waqaf)..."
+            oninput="renderLessons('lanjutan')" />
+          <span id="countLanjutan" style="font-size:0.86rem;font-weight:700;color:var(--muted);"></span>
+        </div>
+        <div id="listLanjutan"></div>
+      </section>
+
+      <!-- SUB-TAB: INFOGRAFIK TAJWID -->
+      <section id="sec-infografik" class="hidden">
+        <div class="info-panel">
+          <div class="info-header">
+            <span>1. INFOGRAFIK INTERAKTIF: 5 MAKHĀRIJ AL-ḤURŪF (KLIK HURUF UNTUK DENGAR)</span>
+            <button type="button" class="btn"
+              onclick="speakAr('أَءْ ، أَهْ ، أَعْ ، أَحْ ، أَغْ ، أَخْ ، أَقْ ، أَكْ ، أَجْ ، أَشْ ، أَيْ ، أَضْ ، أَلْ ، أَنْ ، أَرْ ، أَطْ ، أَدْ ، أَتْ ، أَظْ ، أَذْ ، أَثْ ، أَصْ ، أَزْ ، أَسْ ، أَفْ ، أَبْ ، أَمْ ، أَوْ', 0.68)">🔊
+              Dengar Semua Makhraj (Sukun)</button>
+          </div>
+          <div class="info-body">
+            <img src="./assets/ilustrasi-1-makharij.png" alt="Ilustrasi 1 Peta Makharij al-Huruf" class="lesson-illus"
+              loading="lazy" />
+            <div class="info-grid-2">
+              <div class="rule-box">
+                <h4>1. Al-Jawf (Rongga Mulut &amp; Kerongkong — 3 Huruf Mad)</h4>
+                <div class="ms-text">Bunyi memanjang dari rongga kosong tanpa sekatan:</div>
+                <div class="ar-chips">
+                  <button type="button" class="ar-chip" onclick="speakAr('قَالَ', 0.72)">ا (قَالَ)</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('يَقُولُ', 0.72)">وْ (يَقُولُ)</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('قِيلَ', 0.72)">يْ (قِيلَ)</button>
+                </div>
+              </div>
+              <div class="rule-box">
+                <h4>2. Al-Ḥalq (Kerongkong — 3 Zon, 6 Huruf)</h4>
+                <div class="ms-text">Bawah (ء هـ) • Tengah (ع ح) • Atas (غ خ):</div>
+                <div class="ar-chips">
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَءْ ، أَ إِ أُ ، أَنْعَمْتَ', 0.68)">أَءْ</button>
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَهْ ، هَا هِي هُو ، اهْدِنَا', 0.68)">أَهْ</button>
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَعْ ، عَا عِي عُو ، نَعْبُدُ', 0.68)">أَعْ</button>
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَحْ ، حَا حِي حُو ، الرَّحْمَٰنِ', 0.68)">أَحْ</button>
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَغْغْ ، غَا غِي غُو ، غَيْرِ الْمَغْضُوبِ', 0.68)">أَغْ</button>
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَخْخْ ، خَا خِي خُو ، يَخْرُجُ', 0.68)">أَخْ</button>
+                </div>
+              </div>
+              <div class="rule-box">
+                <h4>3. Al-Lisān (Lidah — Pangkal, Tengah &amp; Tepi)</h4>
+                <div class="ms-text">Pangkal (ق ك) • Tengah (ج ش ي) • Tepi Lidah (ض ل):</div>
+                <div class="ar-chips">
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَقْ ، الْفَلَقْ ، يَقْتُلُ', 0.66)">أَقْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَكْ', 0.7)">أَكْ</button>
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَجْ ، بُرُوجْ ، يَجْعَلُ', 0.66)">أَجْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَشْ', 0.7)">أَشْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَيْ', 0.7)">أَيْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَضْ', 0.7)">أَضْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَلْ', 0.7)">أَلْ</button>
+                </div>
+              </div>
+              <div class="rule-box">
+                <h4>4. Al-Lisān (Hujung Lidah) &amp; 5. Al-Shafatān (Dua Bibir)</h4>
+                <div class="ms-text">Hujung lidah (ن ر ط د ت ظ ذ ث ص ز س) &amp; Dua bibir (ف ب م و):</div>
+                <div class="ar-chips">
+                  <button type="button" class="ar-chip" onclick="speakAr('أَنْ أَرْ', 0.7)">أَنْ أَرْ</button>
+                  <button type="button" class="ar-chip"
+                    onclick="speakAr('أَطْ مُحِيطْ ، أَدْ أَحَدْ ، أَتْ', 0.66)">أَطْ أَدْ أَتْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَظْ أَذْ أَثْ', 0.7)">أَظْ أَذْ أَثْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَصْ أَزْ أَسْ', 0.7)">أَصْ أَزْ أَسْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَفْ ، أَبْ لَهَبْ ، أَمْ ، أَوْ', 0.66)">أَفْ
+                    أَبْ أَمْ أَوْ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-header" style="background:#7c2d12;">
+            <span>2. INFOGRAFIK INTERAKTIF: HUKUM NUN SAKINAH / TANWIN &amp; MIM SAKINAH</span>
+            <span class="musyafahah-tag" style="margin:0;">🗣️ Rujuk &amp; Dengar Guru (Musyafahah)</span>
+          </div>
+          <div class="info-body">
+            <div class="tts-notice">
+              <span>🗣️</span>
+              <div><strong>Label Musyafahah:</strong> Semua contoh hukum di bawah berstatus <strong>Rujuk &amp; Dengar
+                  Guru (Musyafahah)</strong> kerana audio mesin membaca mengikut <em>imlā’ī</em> biasa.</div>
+            </div>
+            <img src="./assets/ilustrasi-4-nun-mim-sakinah.png" alt="Ilustrasi 4 Nun dan Mim Sakinah"
+              class="lesson-illus" loading="lazy" />
+            <div class="info-grid-2">
+              <div class="rule-box">
+                <h4>Iẓhār Ḥalqī (6 Huruf Kerongkong)</h4>
+                <div class="musyafahah-tag">🗣️ Rujuk &amp; Dengar Guru (Musyafahah)</div>
+                <div class="ar-chips">
+                  <button type="button" class="ar-chip" onclick="speakAr('مَنْ آمَنَ', 0.72)">مَنْ آمَنَ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('مِنْهُمْ', 0.72)">مِنْهُمْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('سَمِيعٌ عَلِيمٌ', 0.72)">سَمِيعٌ
+                    عَلِيمٌ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('عَلِيمٌ حَكِيمٌ', 0.72)">عَلِيمٌ
+                    حَكِيمٌ</button>
+                </div>
+              </div>
+              <div class="rule-box">
+                <h4>Idghām Bighunnah &amp; Bilā Ghunnah</h4>
+                <div class="musyafahah-tag">🗣️ Rujuk &amp; Dengar Guru (Musyafahah)</div>
+                <div class="ar-chips">
+                  <button type="button" class="ar-chip" onclick="speakAr('مَنْ يَقُولُ', 0.72)">مَنْ يَقُولُ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('مِنْ نِعْمَةٍ', 0.72)">مِنْ نِعْمَةٍ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('مِنْ لَدُنْهُ', 0.72)">مِنْ لَدُنْهُ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('مِنْ رَبِّهِمْ', 0.72)">مِنْ
+                    رَبِّهِمْ</button>
+                </div>
+              </div>
+              <div class="rule-box">
+                <h4>Iqlāb &amp; Ikhfā’ Ḥaqīqī</h4>
+                <div class="musyafahah-tag">🗣️ Rujuk &amp; Dengar Guru (Musyafahah)</div>
+                <div class="ar-chips">
+                  <button type="button" class="ar-chip" onclick="speakAr('مِنْ بَعْدِ', 0.72)">مِنْ بَعْدِ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('مِنْ قَبْلُ', 0.72)">مِنْ قَبْلُ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('كُنْتُمْ', 0.72)">كُنْتُمْ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('أَنْفُسِهِمْ', 0.72)">أَنْفُسِهِمْ</button>
+                </div>
+              </div>
+              <div class="rule-box">
+                <h4>Hukum Mim Sakinah (مْ)</h4>
+                <div class="musyafahah-tag">🗣️ Rujuk &amp; Dengar Guru (Musyafahah)</div>
+                <div class="ar-chips">
+                  <button type="button" class="ar-chip" onclick="speakAr('تَرْمِيهِمْ بِحِجَارَةٍ', 0.72)">تَرْمِيهِمْ
+                    بِحِجَارَةٍ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('لَهُمْ مَا يَشَاءُونَ', 0.72)">لَهُمْ مَا
+                    يَشَاءُونَ</button>
+                  <button type="button" class="ar-chip" onclick="speakAr('هُمْ فِيهَا', 0.72)">هُمْ فِيهَا</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-header" style="background:#173753;">
+            <span>3. PETA ZON LIDAH (AL-LISĀN) &amp; PANDUAN TALAQQI MUSYAFAHAH</span>
+          </div>
+          <div class="info-body">
+            <img src="./assets/ilustrasi-2-lidah-musyafahah.png" alt="Ilustrasi 2 Zon Lidah & Musyafahah"
+              class="lesson-illus" style="margin-bottom:0;" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-header" style="background:#581c87;">
+            <span>4. JADUAL SIFAT-SIFAT HURUF (BERLAWANAN &amp; TUNGGAL)</span>
+          </div>
+          <div class="info-body">
+            <img src="./assets/ilustrasi-3-sifat-huruf.png" alt="Ilustrasi 3 Sifat Huruf" class="lesson-illus"
+              style="margin-bottom:0;" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-header" style="background:#0f4c5c;">
+            <span>5. KADAR HARAKAT MAD &amp; TANDA WAQAF MUSHAF</span>
+          </div>
+          <div class="info-body">
+            <img src="./assets/ilustrasi-5-mad-waqaf.png" alt="Ilustrasi 5 Mad dan Waqaf" class="lesson-illus"
+              style="margin-bottom:0;" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-TAB: 29 HURUF -->
+      <section id="sec-huruf" class="hidden">
+        <div class="info-panel">
+          <div class="info-header">
+            <span>LATIHAN 29 HURUF HIJAIYAH &amp; UJIAN MAKHRAJ (HAMZAH + SUKUN)</span>
+            <button type="button" class="btn"
+              onclick="speakAr('أَءْ ، أَبْ ، أَتْ ، أَثْ ، أَجْ ، أَحْ ، أَخْ ، أَدْ ، أَذْ ، أَرْ ، أَزْ ، أَسْ ، أَشْ ، أَصْ ، أَضْ ، أَطْ ، أَظْ ، أَعْ ، أَغْ ، أَفْ ، أَقْ ، أَكْ ، أَلْ ، أَمْ ، أَنْ ، أَوْ ، أَهْ ، أَيْ', 0.65)">🔊
+              Dengar Rangkaian Sukun</button>
+          </div>
+          <div class="info-body">
+            <div id="lettersGrid" class="letters-grid"></div>
+            <div id="letterDetail" class="letter-detail"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-TAB: KUIZ -->
+      <section id="sec-kuiz" class="hidden">
+        <div class="info-panel">
+          <div class="info-header">
+            <span>KUIZ SEMAKAN TAJWID PRA-MUSYAFAHAH &amp; MATAN TUḤFATUL-AṬFĀL</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="qScore" class="scale-badge">0 / 10</span>
+              <button type="button" class="btn" onclick="resetTajwidQuiz()">🔄 Ulang Kuiz</button>
+            </div>
+          </div>
+          <div class="info-body">
+            <div id="quizContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-TAB: AL-FATIHAH & TIGA QUL -->
+      <section id="sec-qul" class="hidden">
+        <div class="info-panel">
+          <div class="info-header">
+            <span>📖 LATIHAN DENGAR &amp; TIKRĀR: SURAH AL-FĀTIḤAH &amp; TIGA QUL (SYEIKH AL-ḤUṢARĪ)</span>
+            <span class="musyafahah-tag" style="margin:0;">🗣️ Rujuk &amp; Dengar Guru (Musyafahah)</span>
+          </div>
+          <div class="info-body">
+            <div class="tts-notice">
+              <span>🎧</span>
+              <div>
+                <strong>Mod Strim Ringan (Jimat Cache PWA):</strong> Audio distrim per ayat daripada sumber
+                <em>EveryAyah</em> (<code>Husary_128kbps</code>) hanya apabila butang ditekan. Tetap wajib disahkan
+                secara <strong>Musyafahah bersama guru</strong>.
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+              <button type="button" class="btn" style="background:#11362a;" onclick="loadHusarySurah('001')">1.
+                Al-Fātiḥah</button>
+              <button type="button" class="btn" style="background:#1e5b46;" onclick="loadHusarySurah('112')">2.
+                Al-Ikhlāṣ</button>
+              <button type="button" class="btn" style="background:#1e5b46;" onclick="loadHusarySurah('113')">3.
+                Al-Falaq</button>
+              <button type="button" class="btn" style="background:#1e5b46;" onclick="loadHusarySurah('114')">4.
+                Al-Nās</button>
+              <button type="button" class="speak-btn slow" onclick="stopHusaryAudio()">⏹ Henti Tilawah</button>
+            </div>
+            <div id="husarySurahBox"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- PILLAR 2: MATAN & INFOGRAFIK TUHFATUL ATFAL (61 BAIT • 10 BAB)      -->
+  <!-- =================================================================== -->
+  <div id="pillar-tuhfah" class="hidden">
+    <nav id="nav-tuhfah" class="nav-tabs" aria-label="Sub-tab Tuhfatul Atfal">
+      <button type="button" class="tab-btn active" data-tab="infografik" onclick="switchTuhfahTab('infografik')">🗺️
+        Infografik Ilmu Tajwid (6 Peta Visual)</button>
+      <button type="button" class="tab-btn" data-tab="matan" onclick="switchTuhfahTab('matan')">📜 Teks Penuh 61 Bait
+        Bertasykil &amp; Terjemahan BM</button>
+    </nav>
+
+    <main class="container">
+      <!-- NAZAM TUHFATUL ATFAL 61-BAIT SYNCED AUDIO PLAYER -->
+      <section class="nazam-deck" aria-label="Pemain Nazam Hafazan Tuhfatul Atfal">
+        <div class="nazam-top">
+          <div>
+            <div style="font-size:0.76rem;font-weight:800;color:var(--gold);text-transform:uppercase;">🎵 Audio Pembantu
+              Hafazan 61 Bait (Nazam Berlagu • 0 MB Cache)</div>
+            <div id="nazamNowTitle" ondblclick="toggleTapSyncPanel()" title="Klik dua kali untuk mod penentukuran guru"
+              style="font-size:1.05rem;font-weight:800;color:var(--primary);cursor:default;">Tuḥfatul-Aṭfāl Lagu Mudah
+              Dihafalkan (8:28 • RUANG EKSPRESIKU)</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" id="btnTapSyncToggle" class="nazam-pill hidden" onclick="toggleTapSyncPanel()">🎛️
+              Tap-Sync</button>
+            <button type="button" id="btnNazamCompact" class="nazam-pill" onclick="toggleNazamCompact()">📺 Saiz Video:
+              MINI</button>
+            <a id="nazamExtLink" href="https://www.youtube.com/watch?v=nWLEbNMmmQI" target="_blank" rel="noopener"
+              class="nazam-pill" style="text-decoration:none;">↗ Buka di YouTube</a>
+          </div>
+        </div>
+
+        <div id="nazamStage" class="nazam-stage compact">
+          <div class="nazam-video-wrap">
+            <div id="ytNazamPlayer"></div>
+          </div>
+          <div class="nazam-ctrl-panel">
+            <div class="nazam-ctrl-row">
+              <button type="button" id="btnNazamPlay" class="nazam-pill primary" onclick="toggleNazamPlay()">▶ Main
+                Semua (Auto-Ikut 1→61)</button>
+              <button type="button" class="nazam-pill" onclick="seekNazam(-5)">⏪ -5s</button>
+              <button type="button" class="nazam-pill" onclick="seekNazam(5)">+5s ⏩</button>
+              <button type="button" id="btnNazamLoopAll" class="nazam-pill active" onclick="toggleNazamLoopAll()">🔁
+                Ulang Penuh: HIDUP</button>
+            </div>
+
+            <div class="nazam-ctrl-row">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Kelajuan Hafalan:</span>
+              <button type="button" class="nazam-pill nazam-rate" data-rate="0.75" onclick="setNazamRate(0.75)">🐢
+                0.75×</button>
+              <button type="button" class="nazam-pill nazam-rate active" data-rate="1" onclick="setNazamRate(1)">1.0×
+                Normal</button>
+              <button type="button" class="nazam-pill nazam-rate" data-rate="1.25" onclick="setNazamRate(1.25)">⚡
+                1.25×</button>
+              <button type="button" class="nazam-pill" onclick="switchTuhfahTab('matan')">📜 Buka Teks 61 Bait
+                ↓</button>
+            </div>
+
+            <div class="nazam-ctrl-row">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Tikrār (Ulang A–B):</span>
+              <button type="button" class="nazam-pill" onclick="markNazamA()">📍 Tandakan A</button>
+              <button type="button" class="nazam-pill" onclick="markNazamB()">🏁 Tandakan B</button>
+              <button type="button" class="nazam-pill" onclick="clearNazamAB()">❌ Padam A–B</button>
+            </div>
+
+            <div id="nazamAbStatus" class="nazam-ab-status">
+              💡 Klik butang <strong>🎵 Lagu Bait N</strong> atau <strong>🔁 Ulang Bait N</strong> pada mana-mana
+              daripada 61 bait di tab <strong>Teks Penuh 61 Bait</strong> untuk mendengar bait itu secara khusus!
+            </div>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE TAP-SYNC TIMING CALIBRATOR -->
+        <div id="tapSyncPanel" class="tapsync-panel hidden">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="color:var(--primary);font-size:0.94rem;">🎛️ Studio Penentukuran Masa 61 Bait (1 Ketukan = 1
+              Bait Tepat)</strong>
+            <span id="tapSyncProgress" class="scale-badge">Ditanda: 0 / 61 bait (Masa Anggaran Aktif)</span>
+          </div>
+          <p style="margin:6px 0 8px;font-size:0.83rem;color:var(--muted);">
+            Mainkan video dari awal, kemudian setiap kali qari mula melafazkan bait seterusnya, tekan kekunci
+            <strong>SPACE</strong> atau klik butang emas di bawah. Setelah selesai (atau bila-bila masa), klik
+            <strong>📋 Salin JSON Masa</strong> dan hantar kepada pembangun untuk ditanam kekal!
+          </p>
+          <div id="tapSyncTargetBox" class="tapsync-next"></div>
+          <button type="button" class="tapsync-big-btn" onclick="tapSyncMarkNext()">📍 TANDA MULA BAIT SETERUSNYA (atau
+            tekan SPACE)</button>
+          <div class="nazam-ctrl-row">
+            <button type="button" class="nazam-pill primary" onclick="tapSyncStartFromBeginning()">▶ Mula Rakam Dari
+              Bait 1</button>
+            <button type="button" class="nazam-pill" onclick="tapSyncUndo()">↩ Undur 1 Bait</button>
+            <button type="button" class="nazam-pill" onclick="copyTapSyncJson()">📋 Salin JSON Masa Tepat</button>
+            <button type="button" class="nazam-pill" onclick="resetTapSync()">🔄 Tetap Semula Anggaran</button>
+            <span id="tapSyncMsg" style="font-size:0.82rem;font-weight:700;color:var(--primary-mid);"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TUHFAH TAB 1: INFOGRAFIK -->
+      <div id="tuhfah-tab-infografik">
+        <section class="hero-banner">
+          <div>
+            <p class="hero-ar" dir="rtl">تُحْفَةُ الْأَطْفَالِ وَالْغِلْمَانِ فِي تَجْوِيدِ الْقُرْآنِ</p>
+            <p class="hero-meta">Peta Visual Menyeluruh Matan Ilmu Tajwid Asas karya <strong>Imam Sulaimān bin Ḥusain
+                al-Jamzūrī</strong> (رحمه الله) — disusun secara logik mengikut turutan 10 bab matan asal untuk hafalan
+              pantas &amp; rujukan Pra-Musyafahah.</p>
+          </div>
+          <div class="stat-chips">
+            <div class="stat-chip"><strong>61</strong><span>Bait (نَدٌّ بَدَا)</span></div>
+            <div class="stat-chip"><strong>10</strong><span>Bab Tersusun</span></div>
+            <div class="stat-chip"><strong>1198 H</strong><span>بُشْرَى لِمَنْ يُتْقِنُهَا</span></div>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <div class="info-head">
+            <h2>Peta Keseluruhan 10 Bab Matan (Klik mana-mana bab untuk baca baitnya)</h2>
+            <span class="ar-h">خَرِيطَةُ الْمَتْنِ</span>
+          </div>
+          <div class="info-body">
+            <div class="roadmap" id="roadmapGrid"></div>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <div class="info-head">
+            <h2>1. Peta 4 Hukum Nun Sukun (نْ) &amp; Tanwin (ـً ـٍ ـٌ) — Bait 6–16</h2>
+            <span class="ar-h">النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ</span>
+          </div>
+          <div class="info-body">
+            <div class="grid-4">
+              <div class="rule-card">
+                <div class="rule-top"><span class="rule-title">1. Izhar Halqi (Jelas)</span><span class="rule-badge">6
+                    Huruf</span></div>
+                <div class="ar-letters">
+                  <span class="l-pill">أ</span><span class="l-pill">هـ</span><span class="l-pill">ع</span><span
+                    class="l-pill">ح</span><span class="l-pill">غ</span><span class="l-pill">خ</span>
+                </div>
+                <p style="margin:0;font-size:0.84rem;color:var(--muted);">Tersusun dari pangkal ke hujung kerongkong:
+                  <em>Hamzah/Ha’</em> (bawah), <em>‘Ain/Ḥā’</em> (tengah), <em>Ghain/Khā’</em> (atas).
+                </p>
+              </div>
+              <div class="rule-card gold">
+                <div class="rule-top"><span class="rule-title">2. Idgham (يَرْمَلُونَ)</span><span class="rule-badge">6
+                    Huruf (4+2)</span></div>
+                <div style="font-size:0.83rem;"><strong>Bighunnah (Dengung — يَنْمُو):</strong></div>
+                <div class="ar-letters"><span class="l-pill hl">ي</span><span class="l-pill hl">ن</span><span
+                    class="l-pill hl">م</span><span class="l-pill hl">و</span></div>
+                <div style="font-size:0.83rem;"><strong>Bilaghunnah (Tanpa Dengung):</strong></div>
+                <div class="ar-letters"><span class="l-pill">ل</span><span class="l-pill">ر</span></div>
+                <div style="font-size:0.79rem;color:var(--rose);font-weight:700;">Pengecualian 1 kalimah (Izhar Mutlaq):
+                  دُنْيَا • صِنْوَانٌ • قِنْوَانٌ • بُنْيَانٌ</div>
+              </div>
+              <div class="rule-card blue">
+                <div class="rule-top"><span class="rule-title">3. Iqlab (Tukar ke Mim)</span><span class="rule-badge">1
+                    Huruf</span></div>
+                <div class="ar-letters"><span class="l-pill hl">ب</span></div>
+                <p style="margin:0;font-size:0.84rem;color:var(--muted);">Bunyi Nun/Tanwin ditukar menjadi
+                  <strong>Mim</strong> yang didengungkan (2 harakat) serta disamarkan.
+                </p>
+              </div>
+              <div class="rule-card purple">
+                <div class="rule-top"><span class="rule-title">4. Ikhfa’ Haqiqi (Samar)</span><span
+                    class="rule-badge">15 Huruf</span></div>
+                <div class="ar-letters">
+                  <span class="l-pill">ص</span><span class="l-pill">ذ</span><span class="l-pill">ث</span><span
+                    class="l-pill">ك</span><span class="l-pill">ج</span>
+                  <span class="l-pill">ش</span><span class="l-pill">ق</span><span class="l-pill">س</span><span
+                    class="l-pill">د</span><span class="l-pill">ط</span>
+                  <span class="l-pill">ز</span><span class="l-pill">ف</span><span class="l-pill">ت</span><span
+                    class="l-pill">ض</span><span class="l-pill">ظ</span>
+                </div>
+                <p style="margin:0;font-size:0.82rem;color:var(--muted);">Baki 15 huruf — dibaca samar antara Izhar dan
+                  Idgham berserta dengung 2 harakat.</p>
+              </div>
+            </div>
+            <div class="mnemonic-box">
+              <strong style="font-size:0.88rem;color:var(--primary);">Rumus Hafalan 15 Huruf Ikhfa’ Haqiqi (Bait 16 —
+                Huruf Pertama Setiap Kalimah):</strong>
+              <div class="mnemonic-words" id="ikhfaMnemonic"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <div class="info-head">
+            <h2>2. Mim &amp; Nun Bertasydid (Bait 17) + 3 Hukum Mim Sukun (Bait 18–23)</h2>
+            <span class="ar-h">الْمِيمُ وَالنُّونُ الْمُشَدَّدَتَانِ • الْمِيمُ السَّاكِنَةُ</span>
+          </div>
+          <div class="info-body">
+            <div class="callout-tip" style="margin-top:0;margin-bottom:14px;">
+              <strong>Bait 17 — Wajibul Ghunnah (<span style="font-family:var(--ar-font);font-size:1.5rem;">نّ •
+                  مّ</span>):</strong> Setiap Nun dan Mim bertasydid wajib didengungkan sempurna (2 harakat) dan
+              dinamakan <em>Harf Ghunnah Musyaddad</em>.
+            </div>
+            <div class="grid-3">
+              <div class="rule-card blue">
+                <div class="rule-top"><span class="rule-title">1. Ikhfa’ Syafawi</span><span class="rule-badge">مْ +
+                    ب</span></div>
+                <p style="margin:0;font-size:0.86rem;">Apabila Mim Sukun bertemu <strong>Ba’ (ب)</strong> — disamarkan
+                  pada bibir berserta dengung 2 harakat.</p>
+              </div>
+              <div class="rule-card gold">
+                <div class="rule-top"><span class="rule-title">2. Idgham Mithlain Saghir</span><span
+                    class="rule-badge">مْ + م</span></div>
+                <p style="margin:0;font-size:0.86rem;">Apabila Mim Sukun bertemu <strong>Mim (م)</strong> — dileburkan
+                  menjadi satu Mim bertasydid berserta dengung 2 harakat.</p>
+              </div>
+              <div class="rule-card">
+                <div class="rule-top"><span class="rule-title">3. Izhar Syafawi</span><span class="rule-badge">26 Huruf
+                    Baki</span></div>
+                <p style="margin:0;font-size:0.86rem;">Apabila Mim Sukun bertemu baki 26 huruf hijaiyah (selain ب dan م)
+                  — dibaca jelas tanpa dengung tambahan.</p>
+              </div>
+            </div>
+            <div class="callout-warn">
+              <strong>Peringatan Khusus Imam al-Jamzūrī (Bait 23):</strong> Berhati-hatilah apabila Mim Sukun bertemu
+              huruf <strong>Waw (و)</strong> dan <strong>Fa’ (ف)</strong> — jangan sampai terdengung atau tersamar
+              kerana <strong>و</strong> berkongsi makhraj bibir yang sama, manakala <strong>ف</strong> sangat hampir
+              makhrajnya dengan bibir!
+            </div>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <div class="info-head">
+            <h2>3. Lam Ta’rif (أَلْ Qamariyyah &amp; Syamsiyyah) + Lam Fi’il — Bait 24–29</h2>
+            <span class="ar-h">لَامُ أَلْ وَلَامُ الْفِعْلِ</span>
+          </div>
+          <div class="info-body">
+            <div class="grid-2">
+              <div class="rule-card blue">
+                <div class="rule-top"><span class="rule-title">🌙 Alif Lam Qamariyyah (Izhar — Lam Jelas)</span><span
+                    class="rule-badge">14 Huruf</span></div>
+                <div class="ar-big" dir="rtl">ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ</div>
+                <div class="ar-letters">
+                  <span class="l-pill">أ</span><span class="l-pill">ب</span><span class="l-pill">غ</span><span
+                    class="l-pill">ح</span><span class="l-pill">ج</span><span class="l-pill">ك</span><span
+                    class="l-pill">و</span>
+                  <span class="l-pill">خ</span><span class="l-pill">ف</span><span class="l-pill">ع</span><span
+                    class="l-pill">ق</span><span class="l-pill">ي</span><span class="l-pill">م</span><span
+                    class="l-pill">هـ</span>
+                </div>
+                <p style="margin:0;font-size:0.83rem;color:var(--muted);"><em>Setiap satu huruf</em> daripada ungkapan
+                  14 huruf di atas ialah huruf Qamariyyah (tanda sukun pada ل).</p>
+              </div>
+              <div class="rule-card gold">
+                <div class="rule-top"><span class="rule-title">☀️ Alif Lam Syamsiyyah (Idgham — Lam Lebur)</span><span
+                    class="rule-badge">14 Huruf</span></div>
+                <div class="mnemonic-words" id="syamsiMnemonic"></div>
+                <p style="margin:4px 0 0;font-size:0.83rem;color:var(--muted);"><em>Huruf pertama setiap 14
+                    perkataan</em> di atas ialah huruf Syamsiyyah (tanda tasydid pada huruf selepas ل).</p>
+              </div>
+            </div>
+            <div class="callout-tip">
+              <strong>Lam Fi’il (Bait 29):</strong> Dibaca <strong>Izhar secara mutlak</strong> (jelas bunyi Lam),
+              contoh dalam matan: <span style="font-family:var(--ar-font);font-size:1.55rem;font-weight:700;">قُلْ
+                نَعَمْ • وَقُلْنَا • وَالْتَقَى</span> (syarah lanjutan: diidghamkan jika bertemu huruf ل atau ر seperti
+              قُل رَّبِّ).
+            </div>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <div class="info-head">
+            <h2>4. Matriks Hubungan 2 Huruf (Mithlain, Mutaqaribain, Mutajanisain) — Bait 30–34</h2>
+            <span class="ar-h">الْمِثْلَانِ وَالْمُتَقَارِبَانِ وَالْمُتَجَانِسَانِ</span>
+          </div>
+          <div class="info-body" style="overflow-x:auto;">
+            <table class="mat-tbl">
+              <thead>
+                <tr>
+                  <th>Jenis Hubungan</th>
+                  <th>Makhraj</th>
+                  <th>Sifat Huruf</th>
+                  <th>Keadaan 1: Saghir (صَغِير)</th>
+                  <th>Keadaan 2: Kabir (كَبِير)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Mithlain (الْمِثْلَانِ)</strong><br><small>Bait 30</small></td>
+                  <td><strong>Sama</strong></td>
+                  <td><strong>Sama</strong></td>
+                  <td>Huruf 1 sukun, Huruf 2 berbaris<br><span
+                      style="font-family:var(--ar-font);font-size:1.45rem;">اضْرِبْ بِعَصَاكَ</span></td>
+                  <td>Kedua-duanya berbaris<br><span style="font-family:var(--ar-font);font-size:1.45rem;">فِيهِ
+                      هُدًى</span> (Izhar di sisi Hafs)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Mutaqaribain (الْمُتَقَارِبَانِ)</strong><br><small>Bait 31–32</small></td>
+                  <td><strong>Berdekatan</strong></td>
+                  <td><strong>Berbeza</strong> (atau dekat)</td>
+                  <td>Huruf 1 sukun, Huruf 2 berbaris<br><span
+                      style="font-family:var(--ar-font);font-size:1.45rem;">قُلْ رَبِّ • أَلَمْ نَخْلُقْكُمْ</span></td>
+                  <td>Kedua-duanya berbaris<br><span style="font-family:var(--ar-font);font-size:1.45rem;">عَدَدَ
+                      سِنِينَ</span></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Mutajanisain (الْمُتَجَانِسَانِ)</strong><br><small>Bait 32–33</small></td>
+                  <td><strong>Sama</strong></td>
+                  <td><strong>Berbeza</strong></td>
+                  <td>Huruf 1 sukun, Huruf 2 berbaris<br><span
+                      style="font-family:var(--ar-font);font-size:1.45rem;">قَدْ تَبَيَّنَ • ارْكَبْ مَعَنَا</span></td>
+                  <td>Kedua-duanya berbaris<br><span style="font-family:var(--ar-font);font-size:1.45rem;">الصَّالِحَاتِ
+                      طُوبَى</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <div class="info-head">
+            <h2>5. Pokok Lengkap Ilmu Mad &amp; 14 Huruf Pembuka Surah — Bait 35–57</h2>
+            <span class="ar-h">أَقْسَامُ الْمَدِّ وَأَحْكَامُهُ وَالْمَدُّ اللَّازِمُ</span>
+          </div>
+          <div class="info-body">
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div class="rule-card">
+                <div class="rule-top"><span class="rule-title">A. Mad Asli / Tabi’i (2 Harakat)</span><span
+                    class="rule-badge">Bait 35–41</span></div>
+                <div class="ar-big" dir="rtl">نُوحِيهَا <span
+                    style="font-size:1.25rem;color:var(--gold);">(وَايٍ)</span></div>
+                <ul style="margin:0;padding-left:18px;font-size:0.84rem;">
+                  <li><strong>Syarat Baris (Bait 40):</strong> <strong>ـُ + وْ</strong> · <strong>ـِ + يْ</strong> ·
+                    <strong>ـَ + ا</strong> (tiada Hamzah atau Sukun selepasnya).
+                  </li>
+                  <li><strong>Mad Lin (Bait 41):</strong> <strong>ـَ + يْ</strong> atau <strong>ـَ + وْ</strong> (cth:
+                    خَوْفٌ، قُرَيْشٍ) — dilunakkan, dipanjangkan 2/4/6 ketika waqaf.</li>
+                </ul>
+              </div>
+              <div class="rule-card gold">
+                <div class="rule-top"><span class="rule-title">B. Mad Far’i (Sebab Hamzah atau Sukun)</span><span
+                    class="rule-badge">3 Hukum · Bait 42–47</span></div>
+                <ul style="margin:0;padding-left:18px;font-size:0.84rem;">
+                  <li><strong>1. WAJIB:</strong> <em>Mad Wajib Muttasil</em> — Mad + Hamzah dalam <strong>1
+                      kalimah</strong> (4–5 harakat).</li>
+                  <li><strong>2. JAIZ:</strong> <em>Mad Jaiz Munfasil</em> (2 kalimah), <em>Mad ‘Arid Lissukun</em>
+                    (waqaf: تَعْلَمُونَ، نَسْتَعِينُ — 2/4/6 harakat), &amp; <em>Mad Badal</em> (Hamzah dahulu: آمَنُوا،
+                    إِيمَانًا — 2 harakat).</li>
+                  <li><strong>3. LAZIM:</strong> Sukun asli ketika wasal &amp; waqaf — <strong>wajib 6 harakat</strong>
+                    (4 cabang di bawah).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid-4" style="margin-bottom:14px;">
+              <div class="rule-card rose">
+                <div class="rule-top"><span class="rule-title">Lazim Kalimi Muthaqqal</span><span class="rule-badge">6
+                    Harakat</span></div>
+                <div class="ar-big">وَلَا الضَّالِّينَ</div>
+                <small style="color:var(--muted);">Dalam kalimah + bertasydid (diidghamkan).</small>
+              </div>
+              <div class="rule-card rose">
+                <div class="rule-top"><span class="rule-title">Lazim Kalimi Mukhaffaf</span><span class="rule-badge">6
+                    Harakat</span></div>
+                <div class="ar-big">آلْآنَ</div>
+                <small style="color:var(--muted);">Dalam kalimah + sukun tanpa tasydid (Surah Yūnus: 51 &amp;
+                  91).</small>
+              </div>
+              <div class="rule-card purple">
+                <div class="rule-top"><span class="rule-title">Lazim Harfi Muthaqqal</span><span class="rule-badge">6
+                    Harakat</span></div>
+                <div class="ar-big">الٓمٓ (لَامْ + مِيمْ)</div>
+                <small style="color:var(--muted);">Pembuka surah 3 ejaan huruf + diidghamkan pada huruf
+                  selepasnya.</small>
+              </div>
+              <div class="rule-card purple">
+                <div class="rule-top"><span class="rule-title">Lazim Harfi Mukhaffaf</span><span class="rule-badge">6
+                    Harakat</span></div>
+                <div class="ar-big">قٓ • نٓ • صٓ</div>
+                <small style="color:var(--muted);">Pembuka surah 3 ejaan huruf + tidak diidghamkan.</small>
+              </div>
+            </div>
+
+            <div class="mnemonic-box">
+              <strong style="font-size:0.92rem;color:var(--primary);">Peta 14 Huruf Pembuka Surah / Muqatta’ah (Bait
+                53–57): <span style="font-family:var(--ar-font);font-size:1.7rem;color:var(--gold);">صِلْهُ سُحَيْرًا
+                  مَنْ قَطَعْكَ</span></strong>
+              <div class="grid-3" style="margin-top:12px;text-align:left;">
+                <div class="rule-card purple">
+                  <div class="rule-top"><span class="rule-title">8 Huruf: كَمْ عَسَلْ نَقَصْ</span><span
+                      class="rule-badge">6 Harakat</span></div>
+                  <div class="ar-letters">
+                    <span class="l-pill">ك</span><span class="l-pill">م</span><span class="l-pill hl">ع</span><span
+                      class="l-pill">س</span>
+                    <span class="l-pill">ل</span><span class="l-pill">ن</span><span class="l-pill">ق</span><span
+                      class="l-pill">ص</span>
+                  </div>
+                  <small style="color:var(--muted);">Mad Lazim Harfi (6 harakat). <strong>Khas huruf ع
+                      (عَيْنْ):</strong> boleh 4 atau 6 harakat, dan <strong>6 harakat (الطُّولُ) lebih
+                      utama</strong>.</small>
+                </div>
+                <div class="rule-card">
+                  <div class="rule-top"><span class="rule-title">5 Huruf: حَيٌّ طَاهِرٌ</span><span class="rule-badge">2
+                      Harakat</span></div>
+                  <div class="ar-letters"><span class="l-pill">ح</span><span class="l-pill">ي</span><span
+                      class="l-pill">ط</span><span class="l-pill">هـ</span><span class="l-pill">ر</span></div>
+                  <small style="color:var(--muted);">Ejaan 2 huruf (حَا، يَا، طَا، هَا، رَا) — dibaca sebagai
+                    <strong>Mad Tabi’i Harfi (2 harakat)</strong>.</small>
+                </div>
+                <div class="rule-card blue">
+                  <div class="rule-top"><span class="rule-title">1 Huruf: أَلِفْ</span><span class="rule-badge">Tiada
+                      Mad</span></div>
+                  <div class="ar-letters"><span class="l-pill">ا</span></div>
+                  <small style="color:var(--muted);">Ejaan 3 huruf (أَ لِ فْ), namun huruf tengahnya (لِ) bukan huruf
+                    mad — maka <strong>tiada panjang mad</strong> padanya.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <div class="info-head">
+            <h2>6. Rahsia Hisābul-Jummal (Tarikh &amp; Bilangan Bait) — Bait 59</h2>
+            <span class="ar-h">أَبْيَاتُهُ نَدٌّ بَدَا • تَارِيخُهُ بُشْرَى لِمَنْ يُتْقِنُهَا</span>
+          </div>
+          <div class="info-body">
+            <div class="grid-2">
+              <div class="rule-card gold">
+                <div class="rule-top"><span class="rule-title">Bilangan Bait: نَدٌّ بَدَا</span><span
+                    class="rule-badge">= 61 Bait</span></div>
+                <div class="jummal-row">
+                  <div class="j-box"><span class="ch">ن</span><span class="val">50</span></div>
+                  <div class="j-box"><span class="ch">د</span><span class="val">4</span></div>
+                  <div class="j-box"><span class="ch">ب</span><span class="val">2</span></div>
+                  <div class="j-box"><span class="ch">د</span><span class="val">4</span></div>
+                  <div class="j-box"><span class="ch">ا</span><span class="val">1</span></div>
+                </div>
+                <div style="text-align:center;font-weight:800;font-size:0.9rem;">50 + 4 + 2 + 4 + 1 = 61 Bait Tepat!
+                </div>
+              </div>
+              <div class="rule-card">
+                <div class="rule-top"><span class="rule-title">Tahun Siap: بُشْرَى لِمَنْ يُتْقِنُهَا</span><span
+                    class="rule-badge">= 1198 Hijrah</span></div>
+                <div class="jummal-row">
+                  <div class="j-box"><span class="ch">ب</span><span class="val">2</span></div>
+                  <div class="j-box"><span class="ch">ش</span><span class="val">300</span></div>
+                  <div class="j-box"><span class="ch">ر</span><span class="val">200</span></div>
+                  <div class="j-box"><span class="ch">ى</span><span class="val">10</span></div>
+                  <div class="j-box"><span class="ch">ل</span><span class="val">30</span></div>
+                  <div class="j-box"><span class="ch">م</span><span class="val">40</span></div>
+                  <div class="j-box"><span class="ch">ن</span><span class="val">50</span></div>
+                  <div class="j-box"><span class="ch">ي</span><span class="val">10</span></div>
+                  <div class="j-box"><span class="ch">ت</span><span class="val">400</span></div>
+                  <div class="j-box"><span class="ch">ق</span><span class="val">100</span></div>
+                  <div class="j-box"><span class="ch">ن</span><span class="val">50</span></div>
+                  <div class="j-box"><span class="ch">ه</span><span class="val">5</span></div>
+                  <div class="j-box"><span class="ch">ا</span><span class="val">1</span></div>
+                </div>
+                <div style="text-align:center;font-weight:800;font-size:0.9rem;">512 + 120 + 566 = 1198 Hijrah!</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TUHFAH TAB 2: FULL 61 BAITS READER -->
+      <div id="tuhfah-tab-matan" class="hidden">
+        <div class="filter-row">
+          <input type="search" id="baitSearch"
+            placeholder="Cari nombor bait, teks Arab, hukum tajwid atau terjemahan…" />
+          <select id="baitSectionFilter">
+            <option value="all">Semua 10 Bab (61 Bait)</option>
+          </select>
+          <span id="baitCountMeta" style="font-weight:700;color:var(--muted);font-size:0.86rem;">61 / 61 bait</span>
+        </div>
+        <div id="baitsMount"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- PILLAR 3: STUDIO REVISI 7 MAQAM TILAWAH AL-QUR'AN (4 SUB-TABS)      -->
+  <!-- =================================================================== -->
+  <div id="pillar-maqam" class="hidden">
+    <nav id="nav-maqam" class="nav-tabs" aria-label="Sub-tab 7 Maqam">
+      <button type="button" class="tab-btn active" data-tab="studio" onclick="switchMaqamTab('studio')">🎧 7 Maqam &amp;
+        Pemain Revisi</button>
+      <button type="button" class="tab-btn" data-tab="fatihah" onclick="switchMaqamTab('fatihah')">📖 Al-Fātiḥah 7 Maqam
+        (Video)</button>
+      <button type="button" class="tab-btn" data-tab="scale" onclick="switchMaqamTab('scale')">🎹 Papan Nada &amp; Suku
+        Nada (Kuron)</button>
+      <button type="button" class="tab-btn" data-tab="quiz" onclick="switchMaqamTab('quiz')">🎯 Ujian Telinga (Teka
+        Maqam)</button>
+      <button type="button" class="tab-btn" data-tab="matrix" onclick="switchMaqamTab('matrix')">📋 Jadual Rujukan
+        Pantas Qurra’</button>
+    </nav>
+
+    <main class="container">
+      <!-- MASTER MAQAM AUDIO DECK -->
+      <section class="studio-deck">
+        <div class="deck-header">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--gold);text-transform:uppercase;">Pemain Revisi
+              Utama (Music Box + Duff + Drone Maqam • MP3 Ringan)</div>
+            <div id="nowPlayingTitle" style="font-size:1.15rem;font-weight:700;color:var(--primary);">1. Maqam Bayyati
+              (مَقَامُ الْبَيَّاتِي) — Nada Asas D (Dūgāh)</div>
+            <div id="nowPlayingSub" style="font-size:0.85rem;color:var(--muted);">Lembut, hangat, merendah diri &amp;
+              mengalir tenang — maqam pembuka tilawah tartil.</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn" style="background:#11362a;" onclick="stepTrack(-1)">⏮ Sebelum</button>
+            <button type="button" class="btn" style="background:#11362a;" onclick="stepTrack(1)">Seterusnya ⏭</button>
+          </div>
+        </div>
+
+        <div class="stage-badges" id="stagePills">
+          <span class="stage-pill" data-stage="0">1. Qarār (Rendah / Asas)</span>
+          <span class="stage-pill" data-stage="1">2. Jawāb (Pertengahan)</span>
+          <span class="stage-pill" data-stage="2">3. Jawābul Jawāb (Tinggi)</span>
+          <span class="stage-pill" data-stage="3">4. Qaflah (Penutup Ayat)</span>
+        </div>
+
+        <div class="deck-controls">
+          <audio id="mainAudio" src="audio/01-maqam-bayyati.mp3" controls loop preload="auto"></audio>
+          <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;font-weight:600;">
+            <label for="volRange">Kelantangan:</label>
+            <input id="volRange" type="range" min="0" max="1" step="0.05" value="0.80" oninput="setVol(this.value)"
+              style="width:110px;" />
+            <span id="volLbl">80%</span>
+          </div>
+        </div>
+        <div id="maqamAudioStatus" style="margin-top:8px;font-size:0.82rem;font-weight:700;color:var(--primary-mid);">
+        </div>
+      </section>
+
+      <!-- MAQAM TAB 1: 7 CARDS -->
+      <section id="maqam-tab-studio">
+        <div id="maqamGrid" class="maqam-grid"></div>
+      </section>
+
+      <!-- SHARED AL-FATIHAH 7 MAQAM PLAYER SHELL (SHOWN ON DEMAND IN TAB 1 OR ALWAYS IN TAB FATIHAH) -->
+      <div id="fatihahDeckWrapper" class="hidden" style="margin-top:16px;">
+        <div class="nazam-deck" aria-label="Pemain Potongan Al-Fatihah 7 Maqam">
+          <div class="nazam-top">
+            <div>
+              <div style="font-size:0.76rem;font-weight:800;color:var(--gold);text-transform:uppercase;">📖 Potongan
+                Bacaan Surah al-Fātiḥah Mengikut Maqam (Ust. Fahmi Asraf • 0 MB Cache)</div>
+              <div id="fatihahNowTitle" ondblclick="toggleFatihahSyncPanel()"
+                title="Klik dua kali untuk mod penentukuran guru"
+                style="font-size:1.06rem;font-weight:800;color:var(--primary);cursor:default;">Bacaan Surah al-Fātiḥah 7
+                Maqam — Riyasah TV (8:53)</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" id="btnFatihahSyncToggle" class="nazam-pill hidden"
+                onclick="toggleFatihahSyncPanel()">🎛️ Tanda Masa 7 Maqam</button>
+              <button type="button" id="btnFatihahCompact" class="nazam-pill" onclick="toggleFatihahCompact()">📺 Saiz
+                Video: MINI</button>
+              <a href="https://www.youtube.com/watch?v=mzWcqGum-ZY" target="_blank" rel="noopener" class="nazam-pill"
+                style="text-decoration:none;">↗ Buka di YouTube</a>
+              <button type="button" id="btnFatihahClose" class="nazam-pill hidden" onclick="closeFatihahInline()">✕
+                Tutup</button>
+            </div>
+          </div>
+
+          <div id="fatihahStage" class="nazam-stage compact">
+            <div class="nazam-video-wrap">
+              <div id="ytFatihahPlayer"></div>
+            </div>
+            <div class="nazam-ctrl-panel">
+              <div class="nazam-ctrl-row">
+                <button type="button" id="btnFatihahPlay" class="nazam-pill primary" onclick="toggleFatihahPlay()">▶
+                  Main / Jeda</button>
+                <button type="button" class="nazam-pill" onclick="seekFatihah(-5)">⏪ -5s</button>
+                <button type="button" class="nazam-pill" onclick="seekFatihah(5)">+5s ⏩</button>
+                <button type="button" id="btnFatihahLoopOne" class="nazam-pill" onclick="toggleFatihahLoopOne()">🔁
+                  Ulang Maqam Ini: MATI</button>
+              </div>
+              <div class="nazam-ctrl-row">
+                <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Kelajuan:</span>
+                <button type="button" class="nazam-pill fatihah-rate" data-rate="0.75" onclick="setFatihahRate(0.75)">🐢
+                  0.75×</button>
+                <button type="button" class="nazam-pill fatihah-rate active" data-rate="1"
+                  onclick="setFatihahRate(1)">1.0× Normal</button>
+                <button type="button" class="nazam-pill fatihah-rate" data-rate="1.25" onclick="setFatihahRate(1.25)">⚡
+                  1.25×</button>
+              </div>
+              <div id="fatihahStatus" class="nazam-ab-status">
+                💡 Klik <strong>📖 Al-Fātiḥah</strong> pada mana-mana 7 kad Maqam untuk memainkan potongan Al-Fātiḥah
+                maqam tersebut dan berhenti automatik di hujungnya!
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTIONAL 7-MAQAM TIMESTAMP CALIBRATOR -->
+          <div id="fatihahSyncPanel" class="tapsync-panel hidden">
+            <div
+              style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong style="color:var(--primary);font-size:0.92rem;">🎛️ Penentukuran Masa 7 Maqam Al-Fātiḥah (Klik 📍
+                Mula Sini di Kad Maqam)</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="nazam-pill primary" onclick="copyFatihahSyncJson()">📋 Salin JSON 7
+                  Masa</button>
+                <button type="button" class="nazam-pill" onclick="resetFatihahSync()">🔄 Tetap Semula</button>
+              </div>
+            </div>
+            <p style="margin:0 0 8px;font-size:0.82rem;color:var(--muted);">
+              Mainkan video di atas; apabila Ustaz mula mengalunkan maqam tertentu, klik <strong>📍 Mula Sini</strong>
+              pada kad maqam berkenaan, kemudian klik <strong>📋 Salin JSON 7 Masa</strong> dan tampal di chat untuk
+              ditanam kekal!
+            </p>
+            <div id="fatihahSyncMsg" style="font-size:0.82rem;font-weight:700;color:var(--primary-mid);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAQAM TAB 1B: BACAAN AL-FATIHAH 7 MAQAM (FULL VIEW + 7 AYAT) -->
+      <section id="maqam-tab-fatihah" class="hidden">
+        <div class="panel-box">
+          <div style="font-size:0.86rem;font-weight:800;color:var(--primary);margin-bottom:10px;">Turutan 7 Maqam Dalam
+            Bacaan Al-Fātiḥah (Klik untuk Main Potongan Maqam Berkenaan Sahaja):</div>
+          <div id="fatihahMaqamGrid" class="fatihah-maqam-grid"></div>
+        </div>
+
+        <!-- FULL SURAH AL-FATIHAH TEXT FOR FOLLOW-ALONG -->
+        <div class="panel-box">
+          <div
+            style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <h2 style="margin:0;color:var(--primary);font-size:calc(1.1rem * var(--ms-scale));">📜 Teks Rujukan Surah
+              al-Fātiḥah (Ikuti Sambil Menghayati 7 Maqam)</h2>
+            <span class="musyafahah-tag" style="margin:0;">🗣️ Latihan Telinga &amp; Talaqqi</span>
+          </div>
+          <div id="fatihahAyahList" class="fatihah-ayah-box"></div>
+        </div>
+      </section>
+
+      <!-- MAQAM TAB 2: INTERACTIVE MICROTONAL KEYBOARD -->
+      <section id="maqam-tab-scale" class="hidden">
+        <div class="panel-box">
+          <h2 style="margin:0 0 6px;color:var(--primary);">🎹 Papan Nada &amp; Latihan Tangga Nada Maqam (Sentuh untuk
+            Dengar)</h2>
+          <p style="margin:0 0 12px;font-size:0.9rem;color:var(--muted);">
+            Pilih salah satu daripada 7 maqam di bawah untuk memaparkan susunan notasi asalnya (termasuk <strong>suku
+              nada / kuron</strong> bertanda <code>½♭</code>). Klik setiap kekunci atau tekan <strong>▶ Mainkan Tangga
+              Nada Naik &amp; Turun</strong> untuk melatih telinga membezakan setiap maqam.
+          </p>
+          <div id="scaleSelector" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px;">
+            <button type="button" class="play-btn" style="max-width:290px;" onclick="playScaleSweep()">▶ Mainkan Tangga
+              Nada (Naik &amp; Turun)</button>
+            <span id="scaleInfoText" style="font-size:0.88rem;font-weight:600;color:var(--gold);"></span>
+          </div>
+          <div id="scaleKeys" class="scale-keys"></div>
+        </div>
+      </section>
+
+      <!-- MAQAM TAB 3: EAR TRAINING QUIZ -->
+      <section id="maqam-tab-quiz" class="hidden">
+        <div class="panel-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <h2 style="margin:0 0 4px;color:var(--primary);">🎯 Ujian Latihan Telinga: Teka Maqam Tilawah</h2>
+              <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+                Tekan butang <strong>🔊 Soal Baharu &amp; Mainkan Melodi</strong>, hayati warna nada dan
+                <em>qaflah</em>-nya, kemudian pilih maqam yang tepat!
+              </p>
+            </div>
+            <div
+              style="font-weight:700;font-size:0.95rem;color:var(--primary);background:var(--surface-soft);padding:8px 14px;border-radius:10px;border:1px solid var(--border);">
+              Skor Revisi: <span id="earQuizScore">0 / 0</span>
+            </div>
+          </div>
+
+          <div style="margin:16px 0;display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="play-btn" style="max-width:280px;" onclick="newEarQuiz(true)">🔊 Soal Baharu
+              &amp; Mainkan Melodi</button>
+            <button type="button" class="piano-btn" onclick="replayEarQuiz()">🔁 Ulang Melodi Soalan Ini</button>
+          </div>
+
+          <div id="earQuizOptions"></div>
+          <div id="earQuizFeedback" style="margin-top:12px;font-weight:600;font-size:0.94rem;"></div>
+        </div>
+      </section>
+
+      <!-- MAQAM TAB 4: COMPARISON MATRIX -->
+      <section id="maqam-tab-matrix" class="hidden">
+        <div class="panel-box" style="overflow-x:auto;">
+          <h2 style="margin:0 0 6px;color:var(--primary);">📋 Jadual Perbandingan 7 Maqam Tilawah al-Qur’an</h2>
+          <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">
+            Rujukan pantas ketika sahabat mendengar bacaan tartil para Masyaikh Qurra’ (al-Husary, al-Minshawi, Abdul
+            Basit, Mustafa Ismail, al-Afasy, Maher al-Muaiqly, al-Dosari, Ali Jaber).
+          </p>
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Maqam</th>
+                <th>Nada Asas (Qarār)</th>
+                <th>Ciri Telinga &amp; Suku Nada</th>
+                <th>Suasana Ayat Sesuai</th>
+                <th>Contoh Masyaikh Qurra’</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <div><strong>Akademi Al-Qur’an 3-dalam-1 PWA</strong> • Tajwid Pra-Musyafahah • Matan Tuḥfatul-Aṭfāl (61 Bait) •
+      Studio 7 Maqam Tilawah</div>
+    <div style="margin-top:4px;">Penyusun Web-PWA: <strong>@Nagieb.SY</strong> • Wajib disahkan melalui talaqqi
+      musyafahah bersama guru bertauliah</div>
+  </footer>
+
+  <script src="js/data-tajwid.js"></script>
+  <script src="js/data-tuhfah.js"></script>
+  <script src="js/data-maqam.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
