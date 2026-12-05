@@ -723,10 +723,27 @@
     if (msg) msg.textContent = '🔄 Masa dikembalikan kepada anggaran lalai.';
   };
 
+  function getVoiceScore(v) {
+    const name = (v.name || '').toLowerCase();
+    const lang = (v.lang || '').toLowerCase().replace('_', '-');
+    const isOnline = /online|natural/.test(name);
+    if (/hamed/.test(name) && isOnline) return 1;
+    if (/zariyah|salma|shakir|bassel|hamdan|omar|layla/.test(name) && isOnline) return 2;
+    if (isOnline) return 3;
+    if (/maged|tarik|laila/.test(name)) return 4;
+    if (/google/.test(name)) return 5;
+    if (/hamed/.test(name)) return 6;
+    if (/naayf|zariyah|salma|shakir/.test(name)) return 7;
+    if (lang === 'ar-sa') return 8;
+    return 9;
+  }
+
   function pickArabicVoice() {
     if (!('speechSynthesis' in window)) return null;
-    const vs = window.speechSynthesis.getVoices() || [];
-    return vs.find(v => v.lang.toLowerCase().startsWith('ar')) || null;
+    const vs = (window.speechSynthesis.getVoices() || [])
+      .filter(v => (v.lang || '').toLowerCase().startsWith('ar') || /arabic|hamed|zariyah|shakir|naayf|tariq|salma/i.test(v.name || ''))
+      .sort((a, b) => getVoiceScore(a) - getVoiceScore(b));
+    return vs[0] || null;
   }
 
   function renderVoiceSelector() {
@@ -737,10 +754,44 @@
       return;
     }
     const v = pickArabicVoice();
-    slot.textContent = v ? `${v.name} (${v.lang})` : 'Mod Sintesis Arab (ar-SA)';
+    slot.textContent = v ? `${v.name.replace(/Microsoft |Online \(Natural\) - /g, '')} (${v.lang})` : 'Mod Sintesis Arab (ar-SA)';
   }
   if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = renderVoiceSelector;
+  }
+
+  function isBasmalahText(text) {
+    const plain = String(text || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/[^\u0621-\u064A\s]/g, '').trim();
+    return plain === 'بسم الله الرحمن الرحيم' || plain === 'بسم الله الرحمان الرحيم';
+  }
+
+  function cleanTtsArabic(raw, isOnlineNeural = false) {
+    let s = String(raw || '')
+      .replace(/[\u0640\u06D6-\u06ED\u06DD﴿﴾۝«»*•\[\]()]/g, ' ')
+      .replace(/\u0671/g, '\u0627')
+      .replace(/إِلَ?\u0670ه/g, 'إِلَاه')
+      .replace(/\u0649\u0670/g, '\u0649')
+      .replace(/([\u064B-\u0650])\u0651/g, '\u0651$1')
+      .replace(/\u0627\u0644\u0631\u0651\u064E\u062D\u0652\u0645\u064E?\u0670\u0646([\u064E\u064F\u0650]?)/g, isOnlineNeural ? 'الرَّحْمَن$1' : 'الرَّحْمَان$1')
+      .replace(/\u064E?\u0670/g, '\u064E')
+      .replace(/\u0627\u064B/g, '\u064B\u0627')
+      .replace(/\.{2,}|—|–/g, '، ')
+      .replace(/([،؛:؟!.])([^\s])/g, '$1 $2')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (isBasmalahText(s)) {
+      s = isOnlineNeural
+        ? 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمْ.'
+        : 'بِسْمِ اللَّهِ الرَّحْمَانِ الرَّحِيمْ.';
+    }
+
+    if (!isOnlineNeural) {
+      s = s
+        .replace(/\u0629\u064B(?=\s+[\u0621-\u064A])/g, '\u062A\u064B\u0627')
+        .replace(/\u0629([\u064E\u064F\u0650\u064C\u064D])(?=\s+[\u0621-\u064A])/g, '\u062A$1');
+    }
+    return s;
   }
 
   window.stopSpeech = function () {
@@ -755,15 +806,21 @@
     if (husaryPlayer) husaryPlayer.pause();
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ar-SA';
-    u.rate = typeof rate === 'number' ? rate : 0.76;
     const v = pickArabicVoice();
+    const isOnlineNeural = v && /online|natural/i.test(v.name || '');
+    const cleaned = cleanTtsArabic(text, isOnlineNeural);
+    const u = new SpeechSynthesisUtterance(cleaned);
+    u.lang = (v && v.lang) || 'ar-SA';
+    const baseRate = typeof rate === 'number' ? rate : 0.76;
+    u.rate = isBasmalahText(cleaned) ? Math.min(baseRate, 0.85) : baseRate;
     if (v) u.voice = v;
     const st = document.getElementById('speechLiveStatus');
     u.onstart = () => { if (st) st.textContent = `▶ ${text.slice(0, 48)}${text.length > 48 ? '…' : ''}`; };
     u.onend = () => { if (st) st.textContent = ''; };
-    u.onerror = () => { if (st) st.textContent = ''; };
+    u.onerror = (e) => {
+      if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+      if (st) st.textContent = '';
+    };
     window.speechSynthesis.speak(u);
   };
 

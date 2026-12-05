@@ -19,7 +19,7 @@
   --ar-scale: 1.0;
   --ms-scale: 1.0;
   --shadow: 0 6px 22px rgba(17, 54, 42, 0.08);
-  --ar-font: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+  --ar-font: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
 }
 
 body.dark {
@@ -386,7 +386,7 @@ body.dark .tab-btn.active {
   justify-content: space-between;
 }
 .ex-ar {
-  font-family: 'Amiri Quran', 'Scheherazade New', var(--ar-font);
+  font-family: 'Amiri Quran', var(--ar-font);
   font-size: calc(2.1rem * var(--ar-scale));
   color: var(--primary);
   font-weight: 400;
@@ -1130,7 +1130,7 @@ table.mat-tbl tr:nth-child(even), table.cmp-table tr:nth-child(even) { backgroun
   line-height: 1.58;
 }
 .fatihah-ayah-ar {
-  font-family: 'Amiri Quran', 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+  font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: calc(2.05rem * var(--ar-scale));
   font-weight: 400;
   color: var(--primary);
