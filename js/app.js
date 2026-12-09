@@ -23,6 +23,7 @@
   let qAns = {};
   let husaryPlayer = null;
   let showTasykil = true;
+  let tuhfahLangMode = 'bilingual';
 
   // Maqam state
   let currentMaqamIdx = 0;
@@ -98,9 +99,31 @@
       if (savedPillar && ['tajwid', 'tuhfah', 'maqam'].includes(savedPillar)) {
         activePillar = savedPillar;
       }
+      const savedTuhfahLang = localStorage.getItem('alquran3in1_tuhfah_lang');
+      if (savedTuhfahLang && ['bilingual', 'melayu', 'arab'].includes(savedTuhfahLang)) {
+        tuhfahLangMode = savedTuhfahLang;
+      }
     } catch (_) {}
     applyScale();
+    applyTuhfahLangMode();
   }
+
+  function applyTuhfahLangMode() {
+    document.body.classList.toggle('tuhfah-hide-arab', tuhfahLangMode === 'melayu');
+    document.body.classList.toggle('tuhfah-hide-melayu', tuhfahLangMode === 'arab');
+    document.querySelectorAll('.tuhfah-lang-btn').forEach(btn => {
+      const act = btn.dataset.tlang === tuhfahLangMode;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-pressed', String(act));
+    });
+  }
+
+  window.setTuhfahLangMode = function (mode) {
+    if (!['bilingual', 'melayu', 'arab'].includes(mode)) return;
+    tuhfahLangMode = mode;
+    try { localStorage.setItem('alquran3in1_tuhfah_lang', mode); } catch (_) {}
+    applyTuhfahLangMode();
+  };
 
   function applyScale() {
     document.documentElement.style.setProperty('--ar-scale', arScale);

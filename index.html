@@ -27,7 +27,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Almarai:wght@400;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=29_nav_home" />
+  <link rel="stylesheet" href="css/style.css?v=31_tuhfah_lang" />
 </head>
 
 <body>
@@ -830,6 +830,11 @@
           <select id="baitSectionFilter">
             <option value="all">Semua 10 Bab (61 Bait)</option>
           </select>
+          <div class="tuhfah-lang-group" id="tuhfahLangGroup" role="group" aria-label="Mod Paparan Bahasa Matan">
+            <button type="button" class="tuhfah-lang-btn active" data-tlang="bilingual" aria-pressed="true" onclick="setTuhfahLangMode('bilingual')">Selari M/A</button>
+            <button type="button" class="tuhfah-lang-btn" data-tlang="melayu" aria-pressed="false" onclick="setTuhfahLangMode('melayu')">Melayu</button>
+            <button type="button" class="tuhfah-lang-btn" data-tlang="arab" aria-pressed="false" onclick="setTuhfahLangMode('arab')">Arab</button>
+          </div>
           <span id="baitCountMeta" style="font-weight:700;color:var(--muted);font-size:0.86rem;">61 / 61 bait</span>
         </div>
         <div id="baitsMount"></div>
@@ -1085,7 +1090,7 @@
   <script src="js/data-tajwid.js"></script>
   <script src="js/data-tuhfah.js"></script>
   <script src="js/data-maqam.js"></script>
-  <script src="js/app.js?v=29_nav_home"></script>
+  <script src="js/app.js?v=31_tuhfah_lang"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 

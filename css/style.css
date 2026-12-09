@@ -676,8 +676,11 @@ table.mat-tbl tr:nth-child(even), table.cmp-table tr:nth-child(even) { backgroun
   color: var(--text);
   font: inherit;
   font-size: 0.9rem;
+  max-width: 100%;
+  min-width: 0;
 }
-.filter-row input { flex: 1 1 240px; }
+.filter-row input { flex: 1 1 220px; }
+.filter-row select { flex: 1 1 200px; }
 
 .sec-divider {
   background: linear-gradient(90deg, #11362a, #1f5c47);
@@ -795,6 +798,34 @@ table.mat-tbl tr:nth-child(even), table.cmp-table tr:nth-child(even) { backgroun
   padding-top: 8px;
   margin-top: 6px;
 }
+.tuhfah-lang-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  max-width: 100%;
+}
+.tuhfah-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.tuhfah-lang-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+body.tuhfah-hide-arab .bait-ar-line { display: none !important; }
+body.tuhfah-hide-melayu .bait-bm { display: none !important; }
 .speak-mini {
   background: var(--surface-soft);
   color: var(--primary);
