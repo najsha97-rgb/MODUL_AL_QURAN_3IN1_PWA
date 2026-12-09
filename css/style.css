@@ -1212,10 +1212,16 @@ body.tuhfah-hide-melayu .bait-bm { display: none !important; }
 .btn-home-footer {
   padding: 10px 22px;
   font-weight: 700;
-  border-color: rgba(212, 175, 55, 0.55) !important;
-  background: rgba(212, 175, 55, 0.14) !important;
+  border-color: rgba(146, 64, 14, 0.55) !important;
+  background: rgba(212, 175, 55, 0.22) !important;
+  color: #11241d !important;
   min-width: 132px;
   justify-content: center;
+}
+body.dark .btn-home-footer {
+  border-color: rgba(212, 175, 55, 0.55) !important;
+  background: rgba(212, 175, 55, 0.14) !important;
+  color: #fef3c7 !important;
 }
 
 .app-footer {
