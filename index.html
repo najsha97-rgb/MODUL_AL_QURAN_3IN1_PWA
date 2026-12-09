@@ -27,7 +27,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Almarai:wght@400;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=33_richcontrast" />
+  <link rel="stylesheet" href="css/style.css?v=34_quiz5jenis" />
 </head>
 
 <body>
@@ -87,8 +87,8 @@
         &amp; Audio Interaktif</button>
       <button type="button" class="tab-btn" data-tab="huruf" onclick="switchTajwidTab('huruf')">🔤 29 Huruf &amp; Ujian
         Makhraj</button>
-      <button type="button" class="tab-btn" data-tab="kuiz" onclick="switchTajwidTab('kuiz')">📝 Kuiz Semakan (10
-        Soalan)</button>
+      <button type="button" class="tab-btn" data-tab="kuiz" onclick="switchTajwidTab('kuiz')">📝 Kuiz Semakan (45 ·
+        5 Jenis)</button>
       <button type="button" class="tab-btn" data-tab="qul" onclick="switchTajwidTab('qul')">📖 al-Fātiḥah &amp; Tiga Qul
         (al-Ḥuṣarī)</button>
     </nav>
@@ -119,6 +119,7 @@
           <span id="countAsas" style="font-size:0.86rem;font-weight:700;color:var(--muted);"></span>
         </div>
         <div id="listAsas"></div>
+        <div id="moduleEndQuizAsas"></div>
       </section>
 
       <!-- SUB-TAB: LANJUTAN -->
@@ -130,6 +131,7 @@
           <span id="countLanjutan" style="font-size:0.86rem;font-weight:700;color:var(--muted);"></span>
         </div>
         <div id="listLanjutan"></div>
+        <div id="moduleEndQuizLanjutan"></div>
       </section>
 
       <!-- SUB-TAB: INFOGRAFIK TAJWID -->
@@ -317,13 +319,17 @@
       <section id="sec-kuiz" class="hidden">
         <div class="info-panel">
           <div class="info-header">
-            <span>KUIZ SEMAKAN TAJWID PRA-MUSYAFAHAH &amp; MATAN TUḤFATUL-AṬFĀL</span>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span id="qScore" class="scale-badge">0 / 10</span>
-              <button type="button" class="btn" onclick="resetTajwidQuiz()">🔄 Ulang Kuiz</button>
+            <span>KUIZ SEMAKAN BERSEPADU (TAJWID ASAS, LANJUTAN, TUḤFATUL-AṬFĀL &amp; 7 MAQAM)</span>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span id="qScore" class="scale-badge">Keseluruhan: 0 / 45 (0%)</span>
+              <button type="button" class="btn" id="btnQuizSchemaToggle" onclick="toggleQuizSchema()">🔒 Skema Jawapan</button>
+              <button type="button" class="btn" onclick="resetTajwidQuiz()">🔄 Reset Modul Aktif</button>
             </div>
           </div>
           <div class="info-body">
+            <div id="quizDashboard" class="fq-dash"></div>
+            <div id="quizActiveMeta" class="fq-active-meta"></div>
+            <div id="quizSchemaBox" class="hidden"></div>
             <div id="quizContainer"></div>
           </div>
         </div>
@@ -839,6 +845,7 @@
         </div>
         <div id="baitsMount"></div>
       </div>
+      <div id="moduleEndQuizTuhfah"></div>
     </main>
   </div>
 
@@ -1068,6 +1075,7 @@
           </table>
         </div>
       </section>
+      <div id="moduleEndQuizMaqam"></div>
     </main>
   </div>
 
@@ -1082,15 +1090,31 @@
       musyafahah bersama guru bertauliah</div>
   </footer>
 
+  <div id="quizLockModal" class="fq-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quizLockTitle">
+    <div class="fq-dialog">
+      <div class="fq-dialog-head">
+        <span id="quizLockTitle">🔒 Skema Jawapan Dikunci</span>
+        <button type="button" class="fq-btn" onclick="closeQuizLockModal()" aria-label="Tutup">✕</button>
+      </div>
+      <div class="fq-dialog-body">
+        <p id="quizLockMsg" style="margin:0 0 12px;"></p>
+        <div class="fq-lock-bar-wrap"><div id="quizLockBar" class="fq-lock-bar"></div></div>
+      </div>
+      <div class="fq-dialog-foot">
+        <button type="button" class="fq-btn primary" onclick="closeQuizLockModal()">Teruskan Menjawab</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastNotice" class="toast-notice" role="status" aria-live="polite">
     <span id="toastIcon" aria-hidden="true">ℹ️</span>
     <span id="toastMsg">Kandungan dilindungi. Sila baca secara terus dalam aplikasi 📖</span>
   </div>
 
-  <script src="js/data-tajwid.js"></script>
+  <script src="js/data-tajwid.js?v=34_quiz5jenis"></script>
   <script src="js/data-tuhfah.js"></script>
   <script src="js/data-maqam.js"></script>
-  <script src="js/app.js?v=31_tuhfah_lang"></script>
+  <script src="js/app.js?v=34_quiz5jenis"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 
