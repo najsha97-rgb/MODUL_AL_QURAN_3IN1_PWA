@@ -27,13 +27,13 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Almarai:wght@400;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=29_nav_home" />
 </head>
 
 <body>
   <!-- STICKY TOPBAR -->
   <header class="topbar">
-    <div class="brand">
+    <div class="brand" id="brandHomeBtn" onclick="goHomeFrontpage()" title="Kembali ke Paparan Utama (Home)">
       <img src="icons/logo-mushaf.svg" alt="Logo Mushaf Akademi Al-Qur’an 3-dalam-1" />
       <div>
         <div class="brand-title">Akademi Al-Qur’an 3-dalam-1 <span class="brand-ar">تَجْوِيدٌ وَتُحْفَةٌ
@@ -1066,6 +1066,10 @@
     </main>
   </div>
 
+  <div class="bottom-home-bar">
+    <button type="button" class="btn btn-home-footer js-home-btn" id="footerHomeBtn" onclick="goHomeFrontpage()" title="Kembali ke Paparan Utama (Home)">🏠 Home</button>
+  </div>
+
   <footer class="app-footer">
     <div><strong>Akademi Al-Qur’an 3-dalam-1 PWA</strong> • Tajwid Pra-Musyafahah • Matan Tuḥfatul-Aṭfāl (61 Bait) •
       Studio 7 Maqam Tilawah</div>
@@ -1081,7 +1085,8 @@
   <script src="js/data-tajwid.js"></script>
   <script src="js/data-tuhfah.js"></script>
   <script src="js/data-maqam.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=29_nav_home"></script>
+  <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 
 </html>

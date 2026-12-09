@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alquran-3in1-pwa-v28';
+const CACHE_NAME = 'alquran-3in1-pwa-v30-baqarah';
 const AUDIO_CACHE = 'alquran-3in1-audio-v2';
 
 const APP_SHELL = [
@@ -19,7 +19,8 @@ const APP_SHELL = [
   './assets/ilustrasi-2-lidah-musyafahah.png',
   './assets/ilustrasi-3-sifat-huruf.png',
   './assets/ilustrasi-4-nun-mim-sakinah.png',
-  './assets/ilustrasi-5-mad-waqaf.png'
+  './assets/ilustrasi-5-mad-waqaf.png',
+  './js/baqarah-player.js?v=1',
 ];
 
 self.addEventListener('install', event => {

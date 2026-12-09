@@ -139,8 +139,35 @@
     renderTuhfahBaits();
   };
 
+  function smartScrollToY(targetY) {
+    const clamped = Math.max(0, Math.round(targetY));
+    const dist = Math.abs(clamped - window.scrollY);
+    window.scrollTo({ top: clamped, behavior: dist > 2200 ? 'instant' : 'smooth' });
+  }
+
+  function scrollToSectionElement(el) {
+    if (!el) return;
+    requestAnimationFrame(() => {
+      const topbar = document.querySelector('.topbar');
+      const headerH = topbar ? topbar.getBoundingClientRect().height : 64;
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      smartScrollToY(y - headerH - 12);
+    });
+  }
+
+  window.goHomeFrontpage = function () {
+    stopSpeech();
+    stopHusaryAudio();
+    pauseMaqamDeck();
+    pauseNazamPlayer();
+    pauseFatihahPlayer();
+    switchPillar('tajwid', false);
+    switchTajwidTab('asas', false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
   // ===== PILLAR & SUB-TAB NAVIGATION =====
-  window.switchPillar = function (pillar) {
+  window.switchPillar = function (pillar, shouldScroll = true) {
     activePillar = pillar;
     try { localStorage.setItem('alquran3in1_pillar', pillar); } catch (_) {}
 
@@ -180,9 +207,13 @@
       pauseNazamPlayer();
       pauseFatihahPlayer();
     }
+    if (shouldScroll) {
+      const el = document.getElementById('pillar-' + pillar);
+      scrollToSectionElement(el);
+    }
   };
 
-  window.switchTajwidTab = function (tab) {
+  window.switchTajwidTab = function (tab, shouldScroll = true) {
     activeTajwidTab = tab;
     document.querySelectorAll('#nav-tajwid .tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tab);
@@ -195,9 +226,12 @@
       const box = document.getElementById('husarySurahBox');
       if (box && !box.innerHTML.trim()) loadHusarySurah('001');
     }
+    if (shouldScroll) {
+      scrollToSectionElement(document.getElementById('sec-' + tab));
+    }
   };
 
-  window.switchTuhfahTab = function (tab) {
+  window.switchTuhfahTab = function (tab, shouldScroll = true) {
     activeTuhfahTab = tab;
     document.querySelectorAll('#nav-tuhfah .tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tab);
@@ -206,6 +240,9 @@
       const el = document.getElementById('tuhfah-tab-' + t);
       if (el) el.classList.toggle('hidden', t !== tab);
     });
+    if (shouldScroll) {
+      scrollToSectionElement(document.getElementById('tuhfah-tab-' + tab));
+    }
   };
 
   function updateFatihahWrapperVisibility() {
@@ -217,7 +254,7 @@
     if (closeBtn) closeBtn.classList.toggle('hidden', activeMaqamTab !== 'studio');
   }
 
-  window.switchMaqamTab = function (tab) {
+  window.switchMaqamTab = function (tab, shouldScroll = true) {
     activeMaqamTab = tab;
     document.querySelectorAll('#nav-maqam .tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.tab === tab);
@@ -232,6 +269,9 @@
       ensureFatihahPlayer();
     } else if (tab !== 'studio') {
       pauseFatihahPlayer();
+    }
+    if (shouldScroll) {
+      scrollToSectionElement(document.getElementById('maqam-tab-' + tab));
     }
   };
 
@@ -1043,14 +1083,14 @@
   }
 
   window.jumpToTuhfahSection = function (secId) {
-    switchPillar('tuhfah');
-    switchTuhfahTab('matan');
+    switchPillar('tuhfah', false);
+    switchTuhfahTab('matan', false);
     const sel = document.getElementById('baitSectionFilter');
     if (sel) sel.value = secId;
     const inp = document.getElementById('baitSearch');
     if (inp) inp.value = '';
     renderTuhfahBaits();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToSectionElement(document.getElementById('tuhfah-tab-matan'));
   };
 
   function initTuhfahInfographics() {
@@ -1795,11 +1835,11 @@
     renderMaqamMatrix();
     newEarQuiz(false);
 
-    // Activate persisted/default pillar & subtabs
-    switchPillar(activePillar);
-    switchTajwidTab(activeTajwidTab);
-    switchTuhfahTab(activeTuhfahTab);
-    switchMaqamTab(activeMaqamTab);
+    // Activate persisted/default pillar & subtabs without initial scroll jump
+    switchPillar(activePillar, false);
+    switchTajwidTab(activeTajwidTab, false);
+    switchTuhfahTab(activeTuhfahTab, false);
+    switchMaqamTab(activeMaqamTab, false);
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

@@ -1167,8 +1167,28 @@ table.mat-tbl tr:nth-child(even), table.cmp-table tr:nth-child(even) { backgroun
 }
 
 /* ===== FOOTER ===== */
+.topbar .brand {
+  cursor: pointer;
+}
+
+.bottom-home-bar {
+  display: flex;
+  justify-content: center;
+  margin: 24px auto 8px;
+  padding: 0 16px;
+}
+
+.btn-home-footer {
+  padding: 10px 22px;
+  font-weight: 700;
+  border-color: rgba(212, 175, 55, 0.55) !important;
+  background: rgba(212, 175, 55, 0.14) !important;
+  min-width: 132px;
+  justify-content: center;
+}
+
 .app-footer {
-  margin-top: 28px;
+  margin-top: 12px;
   padding: 18px 16px 26px;
   border-top: 1.5px solid var(--border);
   background: var(--surface);
