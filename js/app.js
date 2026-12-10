@@ -2583,4 +2583,96 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   });
+
+  const TRANSLIT_CONSONANTS = [
+    ['ا / أ / إ', '— (awal) / ’', 'al-Qur’ān, idhā, ikhfā’, iẓhār'],
+    ['ب', 'b', 'bāb, bayyinah, al-Bayyātī'],
+    ['ت', 't', 'tajwīd, tartīl, tuhfah'],
+    ['ث', 'th', 'al-muthamman, thawāb, mithl'],
+    ['ج', 'j', 'jauf, jahr, al-Jazariyyah'],
+    ['ح', 'ḥ', 'ḥalq, al-Ḥijāz, iḥsān'],
+    ['خ', 'kh', 'makhraj, ikhfā’, khayr'],
+    ['د', 'd', 'idghām, madd, qalqalah dāl'],
+    ['ذ', 'dh', 'dhikr, al-adhān, dhalq'],
+    ['ر', 'r', 'al-Raḥmān, Rast, tarqīq'],
+    ['ز', 'z', 'zalqiyyah, al-mīzān, Sīkāh'],
+    ['س', 's', 'sukun, istifāl, saktah'],
+    ['ش', 'sy', 'tafasy-syī, syafawī, syaddah'],
+    ['ص', 'ṣ', 'ṣifat, al-Ṣabā, iṣmāt'],
+    ['ض', 'ḍ', 'ḍād, iḍṭibāq, farḍ'],
+    ['ط', 'ṭ', 'Tuḥfatul-Aṭfāl, iṭbāq, tawassuṭ'],
+    ['ظ', 'ẓ', 'iẓhār, lafẓ al-jalālah, ‘aẓīm'],
+    ['ع', '‘', 'al-‘Ajam, ma‘nā, isti‘lā’'],
+    ['غ', 'gh', 'ghunnah, idghām bi-ghunnah'],
+    ['ف', 'f', 'al-aṭfāl, waqf, tafkhīm'],
+    ['ق', 'q', 'qalqalah, maqām, al-Qur’ān'],
+    ['ك', 'k', 'sukūn, al-Kurd, ḥarakah'],
+    ['ل', 'l', 'al-lām, qamariyyah, tarannum'],
+    ['م', 'm', 'mīm sākinah, maqāmāt, madd'],
+    ['ن', 'n', 'nūn sākinah, tanwīn, Nahāwand'],
+    ['هـ', 'h', 'hams, hā’, al-hidāyah'],
+    ['و', 'w', 'wāw maddiyyah, waqf, wasal'],
+    ['ي', 'y', 'yā’ līnah, syafawiyyah, qamariyyah'],
+    ['ة', 'h / t', 'tuḥfah (waqaf) · tuḥfat al-aṭfāl (iḍāfah)'],
+    ['ء', '’', 'al-madd al-wājib, ikhfā’, qirā’ah'],
+  ];
+
+  window.openTranslitModal = function () {
+    const body = document.getElementById('translitModalBody');
+    const modal = document.getElementById('translitModal');
+    if (!body || !modal) return;
+    const half = Math.ceil(TRANSLIT_CONSONANTS.length / 2);
+    const renderRows = (rows) => rows.map(([ar, rumi, ex]) => `
+      <tr>
+        <td class="translit-ar-glyph" dir="rtl" lang="ar">${escHtml(ar)}</td>
+        <td><span class="translit-rumi-code">${escHtml(rumi)}</span></td>
+        <td><em>${escHtml(ex)}</em></td>
+      </tr>
+    `).join('');
+    body.innerHTML = `
+      <div class="translit-intro">
+        <h2>Piawaian Transliterasi Arab–Rumi <em>Akademi Al-Qur’an 3-dalam-1</em></h2>
+        <p>Aplikasi ini menggunakan sistem transliterasi ilmiah <strong>Akademik Nusantara / JAKIM–DBP</strong> (berasaskan jadual Library of Congress dengan penyesuaian konsonan Melayu seperti <strong>sy</strong> bagi <em>ش</em>), agar bacaan istilah tajwid, nama sifat huruf, bait <em>Tuḥfatul-Aṭfāl</em> serta nama maqām tarannum kekal seragam dan tepat.</p>
+      </div>
+      <div>
+        <h3 class="translit-section-title">1. Jadual Padanan Konsonan Arab – Rumi (30 Huruf &amp; Tanda)</h3>
+        <div class="translit-two-col">
+          <div class="translit-table-wrap"><table class="translit-table"><thead><tr><th>Huruf</th><th>Rumi</th><th>Contoh dalam Aplikasi</th></tr></thead><tbody>${renderRows(TRANSLIT_CONSONANTS.slice(0, half))}</tbody></table></div>
+          <div class="translit-table-wrap"><table class="translit-table"><thead><tr><th>Huruf</th><th>Rumi</th><th>Contoh dalam Aplikasi</th></tr></thead><tbody>${renderRows(TRANSLIT_CONSONANTS.slice(half))}</tbody></table></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="translit-section-title">2. Vokal Pendek, Vokal Panjang (Mad), Diftong &amp; Syaddah</h3>
+        <div class="translit-table-wrap">
+          <table class="translit-table">
+            <thead><tr><th>Kategori</th><th>Tanda / Gabungan</th><th>Padanan Rumi</th><th>Contoh Penggunaan</th></tr></thead>
+            <tbody>
+              <tr><td>Vokal Pendek</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">فَتْحَة · كَسْرَة · ضَمَّة</span></td><td><span class="translit-rumi-code">a · i · u</span></td><td><em>madd, jahr, sukūn</em></td></tr>
+              <tr><td>Vokal Panjang (Mad)</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">ا / ى · ي · و</span></td><td><span class="translit-rumi-code">ā · ī · ū</span></td><td><em>Bayyātī, Nahāwand, Ṣabā</em></td></tr>
+              <tr><td>Diftong</td><td><span class="translit-ar-glyph" dir="rtl" lang="ar">ـَوْ · ـَيْ</span></td><td><span class="translit-rumi-code">aw · ay</span></td><td><em>jauf (jawf), bayt, ‘ayn</em></td></tr>
+              <tr><td>Syaddah / Tasydīd</td><td>Huruf berganda</td><td><span class="translit-rumi-code">dd, nn, -iyy / -iyyah</span></td><td><em>madd, ghunnah, qamariyyah</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="translit-section-title">3. Kaedah Penulisan &amp; Talaqqi Musyafahah</h3>
+        <ul class="translit-rules-list">
+          <li><strong>Kata Sandang (<em>Alif-Lām</em> / الـ):</strong> Ditulis secara seragam dengan <strong>al-</strong> tanpa asimilasi syamsiah bagi menampakkan struktur akar istilah tajwid (cth: <em>al-Raḥmān</em>, <em>al-Ṣabā</em>, <em>al-Syamsiyyah</em>).</li>
+          <li><strong>Pembezaan <em>‘Ayn</em> (‘) dan <em>Hamzah</em> (’):</strong> Konsonan <strong>ع</strong> diwakili koma terbalik membuka (<strong>‘</strong>, cth: <em>isti‘lā’</em>, <em>maqṭa‘</em>), manakala hamzah tengah/akhir <strong>ء</strong> diwakili apostrof menutup (<strong>’</strong>, cth: <em>al-Qur’ān</em>, <em>ikhfā’</em>).</li>
+          <li><strong>Istilah Tajwid Baku vs Rumi Ilmiah:</strong> Istilah umum yang lazim dalam penulisan tajwid Nusantara kekal mudah dibaca, manakala sebutan tepat makhraj &amp; hukum wajib disemak bersama guru bertauliah melalui talaqqi musyafahah.</li>
+        </ul>
+      </div>
+    `;
+    modal.classList.remove('hidden');
+  };
+
+  window.closeTranslitModal = function () {
+    const modal = document.getElementById('translitModal');
+    if (modal) modal.classList.add('hidden');
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') window.closeTranslitModal();
+  });
 })();
