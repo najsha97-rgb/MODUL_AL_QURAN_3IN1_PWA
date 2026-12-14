@@ -830,6 +830,8 @@
   }
   if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = renderVoiceSelector;
+    setTimeout(renderVoiceSelector, 350);
+    setTimeout(renderVoiceSelector, 1200);
   }
 
   function isBasmalahText(text) {
@@ -891,9 +893,9 @@
     u.onend = () => { if (st) st.textContent = ''; };
     u.onerror = (e) => {
       if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
-      if (st) st.textContent = '';
+      if (st) st.textContent = 'Suara Arab tiada pada peranti — pasang pek Arabic di Tetapan telefon.';
     };
-    window.speechSynthesis.speak(u);
+    setTimeout(() => window.speechSynthesis.speak(u), 45);
   };
 
   window.stopHusaryAudio = function () {
