@@ -893,7 +893,7 @@
     u.onend = () => { if (st) st.textContent = ''; };
     u.onerror = (e) => {
       if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
-      if (st) st.textContent = 'Suara Arab tiada pada peranti — pasang pek Arabic di Tetapan telefon.';
+      if (st) st.textContent = 'Suara Arab gagal/disekat — guna Chrome, Firefox atau Edge & pasang pek Arabic di Tetapan telefon.';
     };
     setTimeout(() => window.speechSynthesis.speak(u), 45);
   };
