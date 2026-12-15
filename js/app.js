@@ -868,7 +868,48 @@
     return s;
   }
 
+  const R2_AUDIO_BASE = 'https://pub-b787df2470f24616a37ee7897414a45b.r2.dev/10-modul-alquran-3in1';
+  let r2AudioKeys = new Set();
+  const r2TtsAudio = new Audio();
+  r2TtsAudio.preload = 'auto';
+
+  function audioHashKey(raw) {
+    const s = String(raw || '').replace(/\s+/g, ' ').trim();
+    let h1 = 0x811c9dc5;
+    let h2 = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+    }
+    return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  }
+
+  (async function loadR2AudioManifest() {
+    try {
+      const resp = await fetch(`${R2_AUDIO_BASE}/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const payload = await resp.json();
+      if (payload && Array.isArray(payload.keys)) {
+        r2AudioKeys = new Set(payload.keys);
+      }
+    } catch (_) {}
+  })();
+
+  function stopR2TtsAudio() {
+    r2TtsAudio.onended = null;
+    r2TtsAudio.onerror = null;
+    try {
+      r2TtsAudio.pause();
+      if (r2TtsAudio.getAttribute('src')) {
+        r2TtsAudio.removeAttribute('src');
+        r2TtsAudio.load();
+      }
+    } catch (_) {}
+  }
+
   window.stopSpeech = function () {
+    stopR2TtsAudio();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     const st = document.getElementById('speechLiveStatus');
     if (st) st.textContent = '';
@@ -878,24 +919,49 @@
     pauseMaqamDeck();
     pauseNazamPlayer();
     if (husaryPlayer) husaryPlayer.pause();
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const v = pickArabicVoice();
-    const isOnlineNeural = v && /online|natural/i.test(v.name || '');
-    const cleaned = cleanTtsArabic(text, isOnlineNeural);
-    const u = new SpeechSynthesisUtterance(cleaned);
-    u.lang = (v && v.lang) || 'ar-SA';
-    const baseRate = typeof rate === 'number' ? rate : 0.76;
-    u.rate = isBasmalahText(cleaned) ? Math.min(baseRate, 0.85) : baseRate;
-    if (v) u.voice = v;
+    stopR2TtsAudio();
+    const key = audioHashKey(text);
+    const hasR2 = Boolean(key && r2AudioKeys.has(key));
     const st = document.getElementById('speechLiveStatus');
-    u.onstart = () => { if (st) st.textContent = `▶ ${text.slice(0, 48)}${text.length > 48 ? '…' : ''}`; };
-    u.onend = () => { if (st) st.textContent = ''; };
-    u.onerror = (e) => {
-      if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
-      if (st) st.textContent = 'Suara Arab gagal/disekat — guna Chrome, Firefox atau Edge & pasang pek Arabic di Tetapan telefon.';
+    const baseRate = typeof rate === 'number' ? rate : 0.76;
+
+    if (hasR2) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      r2TtsAudio.src = `${R2_AUDIO_BASE}/${key}.mp3`;
+      r2TtsAudio.playbackRate = baseRate <= 0.65 ? 0.75 : (baseRate <= 0.75 ? 0.88 : 0.95);
+      if (st) st.textContent = `▶ ${text.slice(0, 48)}${text.length > 48 ? '…' : ''}`;
+      r2TtsAudio.onended = () => { if (st) st.textContent = ''; };
+      r2TtsAudio.onerror = () => {
+        if ('speechSynthesis' in window) {
+          startSynth();
+          return;
+        }
+        if (st) st.textContent = 'Gagal memuat audio Arab dari R2 — semak sambungan internet.';
+      };
+      const p = r2TtsAudio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => { if (r2TtsAudio.onerror) r2TtsAudio.onerror(); });
+      return;
+    }
+
+    const startSynth = () => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const v = pickArabicVoice();
+      const isOnlineNeural = v && /online|natural/i.test(v.name || '');
+      const cleaned = cleanTtsArabic(text, isOnlineNeural);
+      const u = new SpeechSynthesisUtterance(cleaned);
+      u.lang = (v && v.lang) || 'ar-SA';
+      u.rate = isBasmalahText(cleaned) ? Math.min(baseRate, 0.85) : baseRate;
+      if (v) u.voice = v;
+      u.onstart = () => { if (st) st.textContent = `▶ ${text.slice(0, 48)}${text.length > 48 ? '…' : ''}`; };
+      u.onend = () => { if (st) st.textContent = ''; };
+      u.onerror = (e) => {
+        if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+        if (st) st.textContent = 'Suara Arab gagal/disekat — guna Chrome, Firefox atau Edge & pasang pek Arabic di Tetapan telefon.';
+      };
+      window.speechSynthesis.speak(u);
     };
-    setTimeout(() => window.speechSynthesis.speak(u), 45);
+    startSynth();
   };
 
   window.stopHusaryAudio = function () {
