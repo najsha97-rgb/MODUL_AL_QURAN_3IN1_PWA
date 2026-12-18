@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alquran-3in1-pwa-v36-drawer-r2-infaq';
+const CACHE_NAME = 'alquran-3in1-pwa-v36-drawer-r2-infaq-v2';
 const AUDIO_CACHE = 'alquran-3in1-audio-v2';
 
 const APP_SHELL = [
