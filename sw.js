@@ -1,7 +1,8 @@
-const CACHE_NAME = 'alquran-3in1-pwa-v36-drawer-r2';
+const CACHE_NAME = 'alquran-3in1-pwa-v36-drawer-r2-infaq';
 const AUDIO_CACHE = 'alquran-3in1-audio-v2';
 
 const APP_SHELL = [
+  './images/qr-infaq-duitnow.jpg',
   './',
   './index.html',
   './manifest.json',
